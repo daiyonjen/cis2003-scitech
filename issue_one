@@ -1,0 +1,21 @@
+import matplotlib.pyplot as plt
+import seaborn as sns
+import pandas as pd
+
+bins = [0, 4, 8, 14]
+labels = ['Low pH', 'Medium pH', 'High pH']
+df['pH Range'] = pd.cut(df['pH Level'], bins=bins, labels=labels)
+
+# Group by 'pH Level' and calculate the mean of 'Species Observed'
+ph_species_data = df.groupby('pH Range')['Species Observed'].mean().reset_index()
+
+# Create the bar plot
+plt.figure(figsize=(12, 6))
+sns.barplot(x='pH Range', y='Species Observed', data=ph_species_data, palette='viridis')
+plt.title('Average Species Observed by pH Range')
+plt.xlabel('pH Range')
+plt.ylabel('Average Number of Species Observed')
+plt.xticks(rotation=45, ha='right') # Rotate x-axis labels for better readability
+plt.grid(axis='y', linestyle='--', alpha=0.7)
+plt.tight_layout()
+plt.show()
